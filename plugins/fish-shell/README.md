@@ -119,7 +119,7 @@ below for the authoritative scope before deploying elsewhere.
 
 | Item | Supported | Verified |
 |---|---|---|
-| `@deepseek-ai/*` dsh family | peers `^0.2.2-rc.1` (so an `rc.1`/`rc.2` host still mounts); exact development and bundled terminal pins are `0.2.2-rc.5` | this release is verified on `0.2.2-rc.5`; real isolated-profile probes are required for it |
+| `@deepseek-ai/*` dsh family | peers `^0.2.2-rc.1 || ^0.3.0-rc.1` (so an `rc.1`–`rc.5` or `0.3` host still mounts; `engines.dsh` accepts both); exact development and bundled terminal pins are `0.2.2-rc.5` | verified on `0.2.2-rc.5`; on `0.3.0-rc.1` the install gate and module graph are verified and the real isolated-profile PTY lane still has to run |
 | `fish` | `3.7+` | yes on `3.7.1`; lower versions are unverified |
 | Platform | POSIX only: Linux and macOS. Windows is not supported (the `pwsh` family covers it) | Linux: the real lane with `DSH_REAL_FISH_PTY=1` in the `test` job; macOS: the `fish-pty-macos` job runs the real L2 lane, including the `workspace-write` denial outside the workspace |
 | Node.js | `>=22` (`engines.node`); the DSH `0.2.2-rc.5` host requires `>=24.9.0` | Node 26 in CI and upgrade QA |

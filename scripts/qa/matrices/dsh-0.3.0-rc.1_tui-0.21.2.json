@@ -1,0 +1,13 @@
+{
+  "nodeMajor": 26,
+  "dsh": "0.3.0-rc.1",
+  "dshTui": "0.21.2",
+  "cordis": "4.2.0",
+  "piAi": "1.5.0",
+  "bundles": {
+    "@banbolee/dsh-fish-shell": "0.8.8",
+    "@banbolee/dsh-rtk": "0.3.8",
+    "@banbolee/dsh-lsp-diagnostics": "0.3.8",
+    "@banbolee/dsh-agents": "0.4.8"
+  }
+}

@@ -8,7 +8,7 @@
  * temporary Agent back.
  */
 
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session'
+import { appendPluginRecord, pluginRecordOf } from './session-records.js'
 
 import { AGENT_ID_PATTERN, deriveToolName, hasWriteScope } from './schema.js'
 import {
@@ -352,7 +352,7 @@ function guardResumedChildScope(agent, service) {
  *
  * @param agent - the agent being announced.
  * @param service - the published catalog service.
- * @param sessionTools - the official `@deepseek-ai/dsh-session` helpers.
+ * @param sessionTools - the official plugin-record helpers (`./session-records.js`).
  * @returns whether this bundle composed the child.
  */
 function composeDelegatedChild(agent, service, sessionTools, configuredMainAgentId) {

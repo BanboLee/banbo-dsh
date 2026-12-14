@@ -14,11 +14,11 @@ const matrix = {
   cordis: '4.1.0',
   piAi: '1.5.0',
   bundles: {
-    '@banbolee/dsh-fish-shell': '0.8.7',
-    '@banbolee/dsh-rtk': '0.3.7',
-    '@banbolee/dsh-lsp-diagnostics': '0.3.7',
+    '@banbolee/dsh-fish-shell': '0.8.8',
+    '@banbolee/dsh-rtk': '0.3.8',
+    '@banbolee/dsh-lsp-diagnostics': '0.3.8',
     // The active matrix pins all four maintained bundles.
-    '@banbolee/dsh-agents': '0.4.7',
+    '@banbolee/dsh-agents': '0.4.8',
   },
 } as const
 

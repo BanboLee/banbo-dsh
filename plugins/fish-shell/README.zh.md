@@ -24,7 +24,7 @@ DeepSeek Harness 的 fish shell executor 与工具：用 **fish** 而不是 bash
 
 | 项 | 支持范围 | 验证情况 |
 |---|---|---|
-| `@deepseek-ai/*` dsh 族 | peer 范围 `^0.2.2-rc.1`（`rc.1`/`rc.2` 宿主仍可挂载）；开发依赖与随包 terminal 均精确钉在 `0.2.2-rc.5` | 本版本在 `0.2.2-rc.5` 上验证，需运行真实隔离 profile 探针 |
+| `@deepseek-ai/*` dsh 族 | peer 范围 `^0.2.2-rc.1 || ^0.3.0-rc.1`（`rc.1`–`rc.5` 或 `0.3` 宿主仍可挂载，`engines.dsh` 同时接受两代）；开发依赖与随包 terminal 均精确钉在 `0.2.2-rc.5` | `0.2.2-rc.5` 已验证；`0.3.0-rc.1` 上安装闸门与模块图已验证，真实隔离 profile 的 PTY lane 仍需运行 |
 | `fish` | `3.7+` | 是，实测 `3.7.1`；更低版本未验证 |
 | 平台 | 仅 POSIX：Linux 与 macOS。Windows 不支持（Windows 由 `pwsh` 系列覆盖） | Linux：`test` job 里 `DSH_REAL_FISH_PTY=1` 的真实 lane；macOS：`fish-pty-macos` job 跑真实 L2 lane，含 `workspace-write` 下 workspace 外写入被拒 |
 | Node.js | `>=22`（`engines.node`）；DSH `0.2.2-rc.5` 宿主要求 `>=24.9.0` | CI 与升级 QA 使用 Node 26 |

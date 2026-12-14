@@ -262,9 +262,10 @@ unavailable`.
   opt-in, local-filesystem/process-only, and never installs or downloads tools.
 - Implementation and tests use exact `0.2.2-rc.5` development pins; the peers
   `@deepseek-ai/dsh-fs`, `@deepseek-ai/dsh-llm`, `@deepseek-ai/dsh-subprocess`,
-  and `@deepseek-ai/dsh-tools` require `^0.2.2-rc.1`, so the `rc.1` host this
-  bundle shipped against keeps working while `0.2.2-rc.5` is the host this
-  release is verified on.
+  and `@deepseek-ai/dsh-tools` require `^0.2.2-rc.1 || ^0.3.0-rc.1`, and
+  `engines.dsh` accepts both families, so the `rc.1` host this bundle shipped
+  against keeps working while `0.2.2-rc.5` and `0.3.0-rc.1` are the hosts this
+  release supports.
 
 ## Verification
 

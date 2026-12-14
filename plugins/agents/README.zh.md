@@ -68,7 +68,7 @@ dsh-tui `0.20.2`——`@deepseek-ai/dsh-agent` peer 承认 `0.2.2-rc.5` 的第�
 - 本插件挂在 profile 组装的**哪一条** registry 行之下都能工作——Web profile 的 `agent-preset-registry` 或 TUI 的 `dsh-tui-agent-preset-registry`——因此完全不需要 TUI 专属 patch 行，0.1.5 的 `dsh-tui-agent-presets` 座位已彻底移除；
 - TUI 的 roster 默认仍是 `standard`，所以要显式选中我们的 preset：`DSH_TUI_PRESET=banbo dsh-tui`，或 TUI 自己的 `/preset banbo`（持久化的选择会盖过默认值，环境变量又盖过两者）。
 
-本版本在 DSH `0.2.2-rc.5` 上验证；peer 范围仍是 `^0.2.2-rc.1`，所以 `rc.1`/`rc.2` 宿主仍可挂载本插件；开发依赖精确钉在 `0.2.2-rc.5`。对 `0.2.2-rc.5` 宿主最低兼容的 dsh-tui 版本是 `0.20.2`：`0.16.x`、`0.17.0` 与 `0.18.0` 仅声明支持更早的 `0.2.1` 预发布依赖族，`0.19.0` 止于 `rc.1`，`0.20.1` 止于 `rc.3`，因此这些版本只适合继续与更早的宿主配对。
+本版本同时支持 DSH `0.2.2-rc.5` 与 `0.3.0-rc.1`：peer 范围是 `^0.2.2-rc.1 || ^0.3.0-rc.1`，`engines.dsh` 接受两代宿主，plugin-record 辅助函数在 `0.3` 上从 `@deepseek-ai/dsh-session-store` 解析、在 `0.2` 上回退到 `@deepseek-ai/dsh-session`。开发依赖仍精确钉在 `0.2.2-rc.5`，所以插件同时运行在两种宿主上，而 CI 保持 `0.2.2-rc.5` 基线。对 `0.2.2-rc.5` 宿主最低兼容的 dsh-tui 版本是 `0.20.2`：`0.16.x`、`0.17.0` 与 `0.18.0` 仅声明支持更早的 `0.2.1` 预发布依赖族，`0.19.0` 止于 `rc.1`，`0.20.1` 止于 `rc.3`；`0.3.0-rc.1` 宿主则与 dsh-tui `0.21.2` 配对。
 
 Host 设置从插件行的 `Config` 读取；激活不依赖已退役的全局 `settings` 服务。
 

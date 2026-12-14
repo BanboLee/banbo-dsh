@@ -13,8 +13,11 @@ mounted executor.
 
 ## Prerequisites
 
-This release is verified against DSH `0.2.2-rc.5`; its peers are `^0.2.2-rc.1`, so an `rc.1` or `rc.2` host keeps working.
-Development dependencies are pinned exactly to `0.2.2-rc.5`.
+This release supports DSH `0.2.2-rc.5` and `0.3.0-rc.1`: its peers are
+`^0.2.2-rc.1 || ^0.3.0-rc.1` and `engines.dsh` accepts both families, so an
+`rc.1`–`rc.5` or `0.3` host keeps working. Development dependencies are pinned
+exactly to `0.2.2-rc.5`; the `0.3.0-rc.1` host is exercised by the
+`dsh-0.3.0-rc.1_tui-0.21.2` upgrade matrix.
 
 The `rtk` CLI must be **pre-installed** and reachable on `PATH` (or pinned via
 the `rtkBinary` config) for this bundle to have any effect. Without `rtk`, the

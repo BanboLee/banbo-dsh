@@ -5,6 +5,21 @@ All notable changes to `@banbolee/dsh-fish-shell` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.8] - 2026-12-14
+
+This is a **patch** release (`0.8.7` → `0.8.8`): the bundle stays verified on
+`0.2.2-rc.5` and becomes installable on the `0.3.0-rc.1` DSH family.
+
+### Changed
+
+- Widened the `@deepseek-ai/*` dsh peers to `^0.2.2-rc.1 || ^0.3.0-rc.1` and
+  added `engines.dsh: "^0.2.2-rc.1 || ^0.3.0-rc.1"`, so the `0.3` plugin
+  compatibility gate no longer refuses the bundle. Cordis moves to `^4.1.0`
+  (admits `4.2.0`).
+- No behaviour change in the bundle itself: the fish executors, the persistent
+  terminal surface and the bundled `terminal-tools` row are unchanged, and the
+  exact development and bundled terminal pins stay `0.2.2-rc.5`.
+
 ## [0.8.7] - 2026-11-19
 
 This is a **patch** release (`0.8.6` → `0.8.7`): the bundle now targets the

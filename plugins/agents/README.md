@@ -68,7 +68,15 @@ dsh-tui `0.20.2` — the first release whose `@deepseek-ai/dsh-agent` peer admit
 - this bundle mounts under whichever registry row the profile composes — the Web profile's `agent-preset-registry` or the TUI's `dsh-tui-agent-preset-registry` — so it needs no TUI patch target at all, and the 0.1.5 `dsh-tui-agent-presets` seat is gone for good;
 - the TUI's roster default stays `standard`, so select ours explicitly: `DSH_TUI_PRESET=banbo dsh-tui`, or the TUI's own `/preset banbo` (a persisted preference wins over the default, and the environment variable wins over both).
 
-This release is verified on DSH `0.2.2-rc.5`; its peers stay `^0.2.2-rc.1`, so an `rc.1`/`rc.2` host still mounts it, and the exact development pins are `0.2.2-rc.5`. The minimum compatible dsh-tui release for a `0.2.2-rc.5` host is `0.20.2`: `0.16.x`, `0.17.0`, and `0.18.0` declare only the older `0.2.1` prerelease family, `0.19.0` stops at `rc.1`, and `0.20.1` stops at `rc.3`, so those remain the pairing for an older host only.
+This release supports DSH `0.2.2-rc.5` and `0.3.0-rc.1`: its peers are
+`^0.2.2-rc.1 || ^0.3.0-rc.1`, `engines.dsh` accepts both families, and the
+plugin-record helpers resolve from `@deepseek-ai/dsh-session-store` on `0.3`
+and from `@deepseek-ai/dsh-session` on `0.2`. The exact development pins stay
+`0.2.2-rc.5`, so the plugin runs on both hosts while CI keeps its `0.2.2-rc.5`
+baseline. The minimum compatible dsh-tui release for a `0.2.2-rc.5` host is
+`0.20.2`: `0.16.x`, `0.17.0`, and `0.18.0` declare only the older `0.2.1`
+prerelease family, `0.19.0` stops at `rc.1`, and `0.20.1` stops at `rc.3`; a
+`0.3.0-rc.1` host pairs with dsh-tui `0.21.2`.
 
 Host settings are read from the plugin row's `Config`; activation does not require the retired global `settings` service.
 
