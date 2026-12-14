@@ -22,6 +22,7 @@ import {
   ToolSurfaceError,
   assertToolSurface,
   compileAllowlist,
+  registeredToolNames,
   resolveCapability,
 } from '../tool-surface.js'
 
@@ -301,5 +302,35 @@ describe('exec agrees with the shell this repository actually ships', () => {
     expect(prefer[0], 'fish must win: it is the shell this repository actually provides').toBe('fish')
     expect(prefer).toContain('bash')
     expect(prefer).toContain('pwsh')
+  })
+})
+
+describe('registeredToolNames — the registry accessor across DSH generations', () => {
+  const scope = {}
+  const definitions = [{ name: 'read' }, { name: 'bash' }]
+
+  it('reads 0.3 registries through getAll', () => {
+    const tools = { getAll: (seen) => (seen === scope ? definitions : []) }
+    expect(registeredToolNames(tools, scope)).toEqual(['read', 'bash'])
+  })
+
+  it('falls back to 0.2 definitions, then to schemas', () => {
+    const viaDefinitions = { definitions: (seen) => (seen === scope ? definitions : []) }
+    expect(registeredToolNames(viaDefinitions, scope)).toEqual(['read', 'bash'])
+    const viaSchemas = { schemas: (seen) => (seen === scope ? definitions : []) }
+    expect(registeredToolNames(viaSchemas, scope)).toEqual(['read', 'bash'])
+  })
+
+  it('prefers getAll when a host ships both shapes', () => {
+    const tools = {
+      getAll: () => [{ name: 'new' }],
+      definitions: () => [{ name: 'old' }],
+      schemas: () => [{ name: 'older' }],
+    }
+    expect(registeredToolNames(tools, scope)).toEqual(['new'])
+  })
+
+  it('reads a context whose registry never mounted as an empty surface', () => {
+    expect(registeredToolNames({}, scope)).toEqual([])
   })
 })

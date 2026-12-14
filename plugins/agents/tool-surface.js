@@ -289,3 +289,27 @@ export function assertToolSurface(options) {
     unexpected,
   })
 }
+
+/**
+ * The names one scope's tool registry resolves, across DSH registry generations.
+ *
+ * DSH `0.2.x` exposes `schemas(scope)` and `definitions(scope)`; `0.3.0`
+ * replaced both with `getAll(scope)` and dropped the model-facing projection
+ * from the service. Every shape returns entries carrying `name`, and a missing
+ * service (a fixture context, or a registry that never mounted) reads as an
+ * empty surface rather than throwing mid-activation.
+ *
+ * @param {object} tools - the live `ctx.tools` service.
+ * @param {object} scope - the viewing Agent/preset scope.
+ * @returns {string[]} visible tool names in registry order.
+ */
+export function registeredToolNames(tools, scope) {
+  const entries = typeof tools.getAll === 'function'
+    ? tools.getAll(scope)
+    : typeof tools.definitions === 'function'
+      ? tools.definitions(scope)
+      : typeof tools.schemas === 'function'
+        ? tools.schemas(scope)
+        : []
+  return entries.map((entry) => entry.name)
+}

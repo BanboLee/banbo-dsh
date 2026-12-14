@@ -1,6 +1,6 @@
 {
   "name": "@banbolee/dsh-lsp-diagnostics",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "Automatic post-write and model-callable read-only LSP diagnostics for existing files in DeepSeek Harness.",
   "repository": {
     "type": "git",

@@ -20,7 +20,7 @@ import {
 import { takeChildComposition } from './child-composition.js'
 import { readChildIdentity, readChildIdentityState } from './identity.js'
 import { writeScopeGuardReason } from './path-policy.js'
-import { assertToolSurface, compileAllowlist } from './tool-surface.js'
+import { assertToolSurface, compileAllowlist, registeredToolNames } from './tool-surface.js'
 
 export const name = 'banbo-main-runtime'
 export const inject = ['banboAgents', 'agentPresets', 'tools', 'systemPrompt']
@@ -68,7 +68,7 @@ const fail = (service, code, message, detail = {}) => {
 
 /** Return all live registered names without relying on a private registry view. */
 function registeredNames(agent) {
-  return new Set(agent.ctx.tools.schemas(agent).map((schema) => schema.name))
+  return new Set(registeredToolNames(agent.ctx.tools, agent))
 }
 
 /** Validate and return one enabled current main definition. */
@@ -250,7 +250,7 @@ export function activateMainAgent(options) {
     // see that. Never grant `exec` to a form carrying a `writeScope`.
     disposers.push(agent.ctx.tools.guard((execution) => writeScopeGuardReason(definition.main, execution)))
 
-    const visible = agent.ctx.tools.schemas(agent).map((schema) => schema.name)
+    const visible = registeredToolNames(agent.ctx.tools, agent)
     assertToolSurface({ visible, allow })
   } catch (error) {
     rollback(disposers)

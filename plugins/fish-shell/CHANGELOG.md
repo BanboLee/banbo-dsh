@@ -5,6 +5,18 @@ All notable changes to `@banbolee/dsh-fish-shell` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.9] - 2026-12-14
+
+This is a **patch** release (`0.8.8` → `0.8.9`) cut together with the agents
+`0.4.9` fix.
+
+### Changed
+
+- No fish-side behaviour change: the executors, the persistent terminal surface
+  and the bundled `terminal-tools` row are identical to `0.8.8`. The release
+  exists so one dispatch publishes the four maintained bundles after `agents`
+  fixed its DSH 0.3 tool-registry accessor.
+
 ## [0.8.8] - 2026-12-14
 
 This is a **patch** release (`0.8.7` → `0.8.8`): the bundle stays verified on

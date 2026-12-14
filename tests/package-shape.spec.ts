@@ -253,10 +253,10 @@ describe('DSH bundle package manifests', () => {
 describe('DSH dependency family ranges', () => {
   it('declares the four active patch releases', () => {
     const releases = {
-      'plugins/agents': '0.4.8',
-      'plugins/fish-shell': '0.8.8',
-      'plugins/dsh-lsp-diagnostics': '0.3.8',
-      'plugins/rtk': '0.3.8',
+      'plugins/agents': '0.4.9',
+      'plugins/fish-shell': '0.8.9',
+      'plugins/dsh-lsp-diagnostics': '0.3.9',
+      'plugins/rtk': '0.3.9',
     }
     for (const [directory, version] of Object.entries(releases)) {
       const manifest: unknown = JSON.parse(readRepoFile(`${directory}/package.json`))

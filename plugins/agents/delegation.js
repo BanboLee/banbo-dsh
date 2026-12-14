@@ -25,7 +25,7 @@ import {
 } from './identity.js'
 import { AGENT_ID_PATTERN, deriveToolName, hasWriteScope } from './schema.js'
 import { writeScopeGuardReason } from './path-policy.js'
-import { compileAllowlist } from './tool-surface.js'
+import { compileAllowlist, registeredToolNames } from './tool-surface.js'
 
 /** Stable in-process provider installed by the official base composition. */
 export const DELEGATION_PROVIDER = 'spawn'
@@ -1315,7 +1315,7 @@ function runtimeForCall(ctx, shared, configuredMainAgentId, parent) {
 function compositionToolNames(ctx, parent, composedPreset) {
   const captured = ctx.banboAgents?.compositionTools?.get(composedPreset)
   if (captured !== undefined) return captured
-  return new Set(ctx.tools.schemas(parent).map((schema) => schema.name))
+  return new Set(registeredToolNames(ctx.tools, parent))
 }
 
 /** One stable named child tool; a retired record remains only an ABI shell. */

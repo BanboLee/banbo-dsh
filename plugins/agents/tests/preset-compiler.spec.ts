@@ -451,24 +451,27 @@ describe('computeStandardInventory — the §8.3 drift gate', () => {
   const official = officialComposition()
   const hostMatches = official !== undefined && shippedVersion !== undefined && official.version === shippedVersion
   describe.skipIf(!hostMatches)(`against the installed official standard preset row (dsh ${official?.version ?? 'absent'})`, () => {
-    const officialInventory = computeStandardInventory(official!.rows)
+    // `skipIf` still collects this callback, so the comparison input must stay
+    // lazy: a host whose official preset moved (0.3 renamed the file) has no
+    // rows to compute and every case below is skipped.
+    const officialInventory = official === undefined ? undefined : computeStandardInventory(official.rows)
     const managed = computeStandardInventory(renderComposition(templateText, 'probe'))
 
 
     it('the shipped inventory matches the official rows and digest', () => {
       const shipped = JSON.parse(readFileSync(inventoryPath, 'utf8'))
-      expect(officialInventory.digest).toBe(shipped.standardDigest)
-      expect(officialInventory.rows).toEqual(shipped.rows)
+      expect(officialInventory!.digest).toBe(shipped.standardDigest)
+      expect(officialInventory!.rows).toEqual(shipped.rows)
     })
 
     it('removes only general delegation creation tools from the standard ABI', () => {
       // `list_subagent_models` is derived from the subagent row's discovery gate
       // (`modelDiscovery` in 0.2.2; it was `modelSelectionSettings` before), and
       // this copy drops that row entirely.
-      const removed = officialInventory.tools.filter((name) => !managed.tools.includes(name))
+      const removed = officialInventory!.tools.filter((name) => !managed.tools.includes(name))
       expect(removed).toEqual([
         'list_subagent_models',
-        ...FORBIDDEN_DELEGATION_TOOLS.filter((name) => officialInventory.tools.includes(name)),
+        ...FORBIDDEN_DELEGATION_TOOLS.filter((name) => officialInventory!.tools.includes(name)),
       ].sort())
     })
 
@@ -480,7 +483,7 @@ describe('computeStandardInventory — the §8.3 drift gate', () => {
       // `prefix` from the `persona` row left the whole suite green while every
       // real profile failed with
       //   `preset "banbo" failed to mount: $.prefix missing required value`.
-      const officialById = byId(officialInventory.rows)
+      const officialById = byId(officialInventory!.rows)
       const managedById = byId(managed.rows)
 
       // Rows this bundle deliberately drops from the copy. They cannot appear in
