@@ -123,10 +123,11 @@ describe('A1 — dependency family is uniform', () => {
     const installed = [...family(manifest.dependencies), ...family(manifest.devDependencies)]
     expect(peers.length).toBeGreaterThan(0)
     expect(installed.length).toBeGreaterThan(0)
-    // Peers require the supported host family; installed dependencies are
-    // exact pins so a newly published prerelease cannot change the graph.
+    // Peers name the supported host families exactly — the 0.2.2 prerelease
+    // line and the 0.3.0 line — so a newly published prerelease cannot widen
+    // the graph; installed dependencies are exact pins for the same reason.
     for (const [name, range] of peers) {
-      expect(`${name}@${range}`).toMatch(/^@deepseek-ai\/dsh-[a-z0-9-]+@\^0\.2\.2-rc\.1$/)
+      expect(`${name}@${range}`).toMatch(/^@deepseek-ai\/dsh-[a-z0-9-]+@\^0\.2\.2-rc\.1 \|\| \^0\.3\.0-rc\.1$/)
     }
     for (const [name, range] of installed) {
       expect(`${name}@${range}`).toMatch(/^@deepseek-ai\/dsh-[a-z0-9-]+@0\.2\.2-rc\.5$/)
